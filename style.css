@@ -572,6 +572,35 @@ html, body {
   transform: translateX(3px);
 }
 
+/* Disabled state — preprint coming soon */
+.tlc-synthesis-cta.is-disabled {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid rgba(242,181,77,0.4);
+  box-shadow: none;
+  cursor: default;
+  padding: 12px 22px;
+  gap: 14px;
+}
+.tlc-synthesis-cta.is-disabled:hover {
+  background: transparent;
+  transform: none;
+  box-shadow: none;
+}
+.tlc-synthesis-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: rgba(242,181,77,0.18);
+  color: var(--amber-bright);
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid rgba(242,181,77,0.35);
+}
+
 /* ============================================================
    RESPONSIVE
    ============================================================ */
