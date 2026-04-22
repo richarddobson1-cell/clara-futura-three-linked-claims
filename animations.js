@@ -143,4 +143,31 @@
   } else {
     setTimeout(runEntrance, 80);
   }
+
+  // -----------------------------------------------------------------
+  // 4. postMessage height emitter — lets parent page auto-resize iframe
+  // -----------------------------------------------------------------
+  function emitHeight() {
+    if (window.parent === window) return;
+    const h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    try {
+      window.parent.postMessage({ type: 'tlc:height', height: h }, '*');
+    } catch (_) {}
+  }
+
+  // Emit on load, on resize, and after any animation/state change
+  window.addEventListener('load', () => setTimeout(emitHeight, 200));
+  window.addEventListener('resize', emitHeight);
+  claims.forEach((c) => {
+    c.addEventListener('click', () => setTimeout(emitHeight, 750));
+    c.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') setTimeout(emitHeight, 750);
+    });
+  });
+  // Also emit periodically for the first few seconds to catch font swaps
+  let ticks = 0;
+  const interval = setInterval(() => {
+    emitHeight();
+    if (++ticks > 10) clearInterval(interval);
+  }, 400);
 })();
