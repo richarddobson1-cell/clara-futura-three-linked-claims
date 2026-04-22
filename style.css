@@ -1,426 +1,652 @@
 /* ============================================================
-   Three Linked Claims — Clara Futura × Dr. William B. Miller Jr.
-   Palette: navy #0C2137, surface #122C45, amber #F2B54D, cream #E8E5DD
+   THREE LINKED CLAIMS — v2
+   Clara Futura × Dr. William B. Miller Jr.
    ============================================================ */
 
 :root {
   --deep-navy: #0C2137;
-  --surface: #122C45;
+  --surface:   #122C45;
   --surface-2: #183552;
-  --amber: #F2B54D;
-  --amber-bright: #FFD98A;
-  --silver: #A4AEB7;
-  --cream: #E8E5DD;
-  --muted: #B5BEC6;
-  --faint: #7A8A98;
+  --surface-3: #1E4162;
+  --amber:     #F2B54D;
+  --amber-bright: #FFE9BD;
+  --amber-glow: rgba(242, 181, 77, 0.55);
+  --silver:    #A4AEB7;
+  --cream:     #E8E5DD;
+  --muted:     #B5BEC6;
+  --faint:     #7A8A98;
+  --hairline:  rgba(164, 174, 183, 0.14);
+  --hairline-strong: rgba(242, 181, 77, 0.28);
+
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-body:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
-  background: var(--deep-navy);
+  background: transparent;
   color: var(--cream);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* ============================================================
-   SECTION SHELL
+   SECTION + BACKGROUND
    ============================================================ */
-
-.tlc-section {
-  padding: 4rem 1.5rem 5rem;
+.tlc {
+  position: relative;
+  width: 100%;
+  padding: clamp(56px, 7vw, 112px) clamp(20px, 4vw, 56px);
   background:
-    radial-gradient(circle at 20% 10%, rgba(242,181,77,0.06), transparent 60%),
-    radial-gradient(circle at 80% 90%, rgba(242,181,77,0.05), transparent 60%),
-    var(--deep-navy);
-  min-height: 100vh;
+    radial-gradient(ellipse at 20% 0%, rgba(242,181,77,0.08), transparent 55%),
+    radial-gradient(ellipse at 80% 100%, rgba(242,181,77,0.06), transparent 55%),
+    linear-gradient(180deg, var(--deep-navy) 0%, #0A1C30 100%);
+  overflow: hidden;
+  isolation: isolate;
 }
+
+.tlc-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.tlc-hex {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+}
+
+.tlc-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.5;
+  animation: tlcFloat 14s ease-in-out infinite;
+}
+.tlc-orb-1 {
+  width: 420px; height: 420px;
+  top: -120px; left: -80px;
+  background: radial-gradient(circle, rgba(242,181,77,0.35), transparent 70%);
+  animation-delay: 0s;
+}
+.tlc-orb-2 {
+  width: 360px; height: 360px;
+  bottom: 10%; right: -80px;
+  background: radial-gradient(circle, rgba(255,233,189,0.25), transparent 70%);
+  animation-delay: -5s;
+}
+.tlc-orb-3 {
+  width: 300px; height: 300px;
+  top: 40%; left: 45%;
+  background: radial-gradient(circle, rgba(242,181,77,0.18), transparent 70%);
+  animation-delay: -9s;
+}
+@keyframes tlcFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(30px, -20px) scale(1.05); }
+  66%      { transform: translate(-20px, 25px) scale(0.95); }
+}
+
+/* ============================================================
+   CONTAINER + HEADER
+   ============================================================ */
 .tlc-container {
-  max-width: 1180px;
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
   margin: 0 auto;
+}
+
+.tlc-header {
+  text-align: center;
+  margin-bottom: clamp(48px, 6vw, 72px);
 }
 
 .tlc-eyebrow {
-  color: var(--amber);
-  font-size: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.25em;
+  letter-spacing: 0.32em;
+  color: var(--amber);
   text-transform: uppercase;
-  margin-bottom: 1rem;
+  margin-bottom: 18px;
 }
+
 .tlc-heading {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-family: var(--font-display);
   font-weight: 500;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
   color: var(--cream);
-  line-height: 1.15;
-  margin-bottom: 1rem;
+  margin-bottom: 18px;
 }
+
 .tlc-sub {
-  font-size: 1.05rem;
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.3vw, 17px);
   line-height: 1.65;
   color: var(--muted);
-  max-width: 720px;
-  margin-bottom: 2.5rem;
-}
-
-/* ============================================================
-   DIAGRAM SHELL
-   ============================================================ */
-
-.tlc-diagram {
-  position: relative;
-  max-width: 1080px;
+  max-width: 640px;
   margin: 0 auto;
-  padding: 1.5rem 1rem;
-  border-radius: 20px;
-  border: 1px solid rgba(164,174,183,0.14);
-  background: rgba(18,44,69,0.28);
-  transition: border-color 320ms ease, box-shadow 320ms ease, background-color 320ms ease;
 }
-.tlc-diagram:hover,
-.tlc-diagram:focus-within {
-  border-color: rgba(242,181,77,0.4);
-  background: rgba(24,53,82,0.42);
-  box-shadow: 0 0 0 1px rgba(242,181,77,0.22), 0 14px 44px rgba(242,181,77,0.16);
-}
-.tlc-svg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
+
+.tlc-sub-hint {
+  color: var(--faint);
+  font-size: 13px;
+  letter-spacing: 0.04em;
 }
 
 /* ============================================================
-   NUCLEI (nodes)
+   STAGE + SPINE
    ============================================================ */
+.tlc-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 24px 0 8px;
+}
+
+.tlc-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 40px;
+  width: 2px;
+  z-index: 0;
+  pointer-events: none;
+}
+.tlc-spine-line {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(242,181,77,0.0) 0%,
+    rgba(242,181,77,0.45) 8%,
+    rgba(242,181,77,0.55) 50%,
+    rgba(242,181,77,0.45) 92%,
+    transparent 100%
+  );
+}
+.tlc-spine-dot {
+  display: none; /* redundant with node lighting — the active node itself is the dot */
+}
+@keyframes tlcSpineDotPulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(242,181,77,0.6), 0 0 26px rgba(242,181,77,0.25); }
+  50%      { box-shadow: 0 0 20px rgba(242,181,77,0.95), 0 0 44px rgba(242,181,77,0.5); }
+}
+
+/* ============================================================
+   CLAIM (row: numeral rail + card)
+   ============================================================ */
+.tlc-claim {
+  position: relative;
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 24px;
+  align-items: stretch;
+  padding: 14px 0;
+  cursor: pointer;
+  outline: none;
+  z-index: 1;
+}
+
+.tlc-claim:focus-visible .tlc-card {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(242,181,77,0.25);
+}
+
+.tlc-claim-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 24px;
+}
+
+.tlc-numeral {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-style: normal;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--amber);
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 16px rgba(242,181,77,0.4);
+  transition: color 0.4s, text-shadow 0.4s, transform 0.4s;
+  margin-top: 18px; /* space below the node */
+}
 
 .tlc-node {
-  cursor: pointer;
-  transition: transform 300ms ease, filter 300ms ease;
-  transform-origin: center;
-  transform-box: fill-box;
-  outline: none;
-}
-.tlc-node:hover,
-.tlc-node:focus-visible {
-  transform: scale(1.03);
-  filter: drop-shadow(0 0 22px rgba(242,181,77,0.65));
-}
-.tlc-node:focus-visible .tlc-disc {
-  stroke: var(--amber-bright);
-  stroke-width: 2.4;
+  position: absolute;
+  left: 40px;
+  top: 40px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--deep-navy);
+  border: 2px solid var(--amber);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 4px rgba(12,33,55,1), 0 0 12px rgba(242,181,77,0.35);
+  transition: background 0.4s, box-shadow 0.4s, transform 0.4s;
+  z-index: 2;
 }
 
-/* Breathing aura behind each disc */
-.tlc-aura {
-  transform-origin: center;
-  transform-box: fill-box;
-  animation: tlcAuraBreath 4.2s ease-in-out infinite;
-  mix-blend-mode: screen;
-  will-change: transform, opacity;
-}
-.tlc-node-2 .tlc-aura { animation-delay: 1.4s; }
-.tlc-node-3 .tlc-aura { animation-delay: 2.8s; }
-@keyframes tlcAuraBreath {
-  0%, 100% { transform: scale(0.85); opacity: 0.55; }
-  50%      { transform: scale(1.15); opacity: 1; }
+.tlc-claim:hover .tlc-node {
+  background: var(--amber);
+  box-shadow:
+    0 0 0 4px rgba(12,33,55,1),
+    0 0 16px rgba(242,181,77,0.9),
+    0 0 32px rgba(242,181,77,0.45);
+  transform: translate(-50%, -50%) scale(1.15);
 }
 
-/* Outer halo: a soft expanding ring that breathes */
-.tlc-halo {
-  transform-origin: center;
-  transform-box: fill-box;
-  animation: tlcHaloBreath 5.6s ease-in-out infinite;
+.tlc-claim.is-active .tlc-node {
+  background: var(--amber-bright);
+  box-shadow:
+    0 0 0 4px rgba(12,33,55,1),
+    0 0 20px rgba(255,233,189,1),
+    0 0 44px rgba(242,181,77,0.6);
+  transform: translate(-50%, -50%) scale(1.25);
+  animation: tlcNodePulse 2.4s ease-in-out infinite;
 }
-.tlc-node-2 .tlc-halo { animation-delay: 1.8s; }
-.tlc-node-3 .tlc-halo { animation-delay: 3.6s; }
-@keyframes tlcHaloBreath {
-  0%, 100% { transform: scale(0.9); opacity: 0.15; }
-  50%      { transform: scale(1.08); opacity: 0.35; }
-}
-
-/* Expanding ripple rings */
-.tlc-ripple {
-  transform-origin: center;
-  transform-box: fill-box;
-  animation: tlcRipple 4.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
-  opacity: 0;
-  filter: drop-shadow(0 0 4px rgba(242,181,77,0.5));
-}
-.tlc-ripple-b { animation-delay: 2.1s; }
-.tlc-node-2 .tlc-ripple-a { animation-delay: 1.4s; }
-.tlc-node-2 .tlc-ripple-b { animation-delay: 3.5s; }
-.tlc-node-3 .tlc-ripple-a { animation-delay: 2.8s; }
-.tlc-node-3 .tlc-ripple-b { animation-delay: 0.7s; }
-@keyframes tlcRipple {
-  0%   { transform: scale(1);   opacity: 0.75; }
-  60%  {                         opacity: 0.25; }
-  100% { transform: scale(1.45); opacity: 0; }
+@keyframes tlcNodePulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 4px rgba(12,33,55,1),
+      0 0 18px rgba(255,233,189,0.9),
+      0 0 36px rgba(242,181,77,0.4);
+  }
+  50% {
+    box-shadow:
+      0 0 0 4px rgba(12,33,55,1),
+      0 0 26px rgba(255,233,189,1),
+      0 0 54px rgba(242,181,77,0.7);
+  }
 }
 
-/* Subtle disc pulse, synced with aura */
-.tlc-disc {
-  animation: tlcDiscPulse 4.2s ease-in-out infinite;
-}
-.tlc-node-2 .tlc-disc { animation-delay: 1.4s; }
-.tlc-node-3 .tlc-disc { animation-delay: 2.8s; }
-@keyframes tlcDiscPulse {
-  0%, 100% { stroke-width: 1.8; }
-  50%      { stroke-width: 2.4; }
-}
-
-/* Icon dots: subtle pulse */
-.tlc-icon-dot {
-  animation: tlcIconDot 2.4s ease-in-out infinite;
-}
-@keyframes tlcIconDot {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.4; }
+.tlc-claim.is-active .tlc-numeral,
+.tlc-claim:hover .tlc-numeral {
+  color: var(--amber-bright);
+  text-shadow: 0 0 28px rgba(255,233,189,0.55);
 }
 
 /* ============================================================
-   CONNECTING SIGNAL
+   CARD
    ============================================================ */
-
-.tlc-signal {
-  stroke-dasharray: 900;
-  stroke-dashoffset: 900;
-  animation: tlcSignalFlow 5s linear infinite;
+.tlc-card {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(18,44,69,0.92), rgba(12,33,55,0.92));
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 28px 32px;
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.4s ease,
+    background 0.4s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
-@keyframes tlcSignalFlow {
-  0%   { stroke-dashoffset: 900; opacity: 0.3; }
-  20%  { opacity: 1; }
-  80%  { opacity: 1; }
-  100% { stroke-dashoffset: -900; opacity: 0.3; }
-}
-.tlc-particle {
-  filter: drop-shadow(0 0 6px rgba(255,233,189,0.9));
+
+.tlc-claim:hover .tlc-card {
+  border-color: var(--hairline-strong);
+  transform: translateY(-2px);
 }
 
-/* Pause everything when a node is hovered or focused */
-.tlc-diagram:has(.tlc-node:hover) .tlc-signal,
-.tlc-diagram:has(.tlc-node:hover) .tlc-aura,
-.tlc-diagram:has(.tlc-node:hover) .tlc-halo,
-.tlc-diagram:has(.tlc-node:hover) .tlc-ripple,
-.tlc-diagram:has(.tlc-node:hover) .tlc-disc,
-.tlc-diagram:has(.tlc-node:focus-visible) .tlc-signal,
-.tlc-diagram:has(.tlc-node:focus-visible) .tlc-aura,
-.tlc-diagram:has(.tlc-node:focus-visible) .tlc-halo,
-.tlc-diagram:has(.tlc-node:focus-visible) .tlc-ripple,
-.tlc-diagram:has(.tlc-node:focus-visible) .tlc-disc {
-  animation-play-state: paused;
+.tlc-claim.is-active .tlc-card {
+  border-color: var(--amber);
+  background:
+    linear-gradient(180deg, rgba(30,65,98,0.96), rgba(18,44,69,0.96));
+  box-shadow:
+    0 0 0 1px rgba(242,181,77,0.35),
+    0 20px 50px -20px rgba(242,181,77,0.45),
+    inset 0 1px 0 rgba(255,233,189,0.08);
 }
-/* JS fallback pause */
-.tlc-diagram.is-paused .tlc-signal,
-.tlc-diagram.is-paused .tlc-aura,
-.tlc-diagram.is-paused .tlc-halo,
-.tlc-diagram.is-paused .tlc-ripple,
-.tlc-diagram.is-paused .tlc-disc { animation-play-state: paused; }
 
-/* ============================================================
-   SVG TYPOGRAPHY
-   ============================================================ */
+.tlc-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
-.tlc-num {
-  fill: var(--amber);
-  font-family: 'Inter', sans-serif;
+.tlc-tag {
+  font-family: var(--font-body);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-}
-.tlc-title {
-  fill: var(--cream);
-  font-family: 'Inter', sans-serif;
-  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.16em;
-}
-.tlc-badge-label {
-  fill: var(--faint);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-}
-.tlc-badge-meta {
-  fill: var(--amber);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-.tlc-scale {
-  fill: var(--muted);
-  font-size: 12px;
-  font-style: italic;
-  opacity: 0.7;
-}
-
-/* ============================================================
-   TOOLTIPS
-   ============================================================ */
-
-.tlc-tooltip {
-  position: absolute;
-  left: 50%;
-  bottom: auto;
-  transform: translateX(-50%);
-  min-width: 260px;
-  max-width: 340px;
-  padding: 1rem 1.1rem 1.05rem;
-  background: rgba(12,33,55,0.97);
-  border: 1px solid rgba(242,181,77,0.55);
-  border-radius: 12px;
-  box-shadow: 0 12px 36px rgba(0,0,0,0.55), 0 0 28px rgba(242,181,77,0.18);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 220ms ease, visibility 220ms;
-  z-index: 10;
-}
-.tlc-tooltip::after {
-  content: "";
-  position: absolute;
-  bottom: -7px;
-  left: 50%;
-  transform: translateX(-50%) rotate(45deg);
-  width: 12px;
-  height: 12px;
-  background: rgba(12,33,55,0.97);
-  border-right: 1px solid rgba(242,181,77,0.55);
-  border-bottom: 1px solid rgba(242,181,77,0.55);
-}
-/* Edge tooltips: shift so they stay inside diagram */
-.tlc-tooltip-1 { transform: translateX(-18%); }
-.tlc-tooltip-1::after { left: 18%; }
-.tlc-tooltip-3 { transform: translateX(-82%); }
-.tlc-tooltip-3::after { left: 82%; }
-
-.tlc-tt-tag {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 700;
   letter-spacing: 0.22em;
   color: var(--amber);
-  margin-bottom: 0.5rem;
-}
-.tlc-tt-title {
-  display: block;
-  font-family: 'Playfair Display', serif;
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: var(--cream);
-  margin-bottom: 0.5rem;
-}
-.tlc-tt-body {
-  display: block;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--muted);
+  text-transform: uppercase;
 }
 
-.tlc-diagram:has(.tlc-node-1:hover) .tlc-tooltip-1,
-.tlc-diagram:has(.tlc-node-1:focus-visible) .tlc-tooltip-1,
-.tlc-diagram:has(.tlc-node-2:hover) .tlc-tooltip-2,
-.tlc-diagram:has(.tlc-node-2:focus-visible) .tlc-tooltip-2,
-.tlc-diagram:has(.tlc-node-3:hover) .tlc-tooltip-3,
-.tlc-diagram:has(.tlc-node-3:focus-visible) .tlc-tooltip-3 {
-  opacity: 1;
-  visibility: visible;
+.tlc-card-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.15;
+  color: var(--cream);
+  letter-spacing: -0.005em;
 }
-.tlc-tooltip.is-visible {
+
+.tlc-card-lede {
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin-top: 4px;
+  max-width: 62ch;
+}
+
+/* Body — collapsed by default */
+.tlc-card-body {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 0.65s cubic-bezier(0.65, 0.05, 0.35, 1),
+    opacity 0.45s ease 0.05s,
+    margin-top 0.5s ease;
+}
+
+.tlc-claim.is-active .tlc-card-body {
+  max-height: 600px;
   opacity: 1;
-  visibility: visible;
+  margin-top: 20px;
+}
+
+.tlc-card-body p {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--cream);
+  max-width: 62ch;
+}
+.tlc-card-body p em {
+  color: var(--amber-bright);
+  font-style: italic;
+}
+
+.tlc-badges {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 0;
+}
+.tlc-badges li {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--amber-bright);
+  padding: 6px 12px;
+  border: 1px solid rgba(242,181,77,0.35);
+  border-radius: 999px;
+  background: rgba(242,181,77,0.08);
+  white-space: nowrap;
+}
+
+/* Toggle button */
+.tlc-toggle {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: rgba(242,181,77,0.08);
+  border: 1px solid rgba(242,181,77,0.3);
+  border-radius: 999px;
+  color: var(--amber);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.tlc-toggle:hover {
+  background: rgba(242,181,77,0.16);
+  color: var(--amber-bright);
+  border-color: rgba(242,181,77,0.55);
+}
+.tlc-toggle-icon {
+  transition: transform 0.4s cubic-bezier(0.65, 0.05, 0.35, 1);
+}
+.tlc-claim.is-active .tlc-toggle-icon {
+  transform: rotate(180deg);
+}
+.tlc-claim.is-active .tlc-toggle-label::before {
+  content: "Collapse";
+}
+.tlc-claim.is-active .tlc-toggle-label {
+  font-size: 0;
+}
+.tlc-claim.is-active .tlc-toggle-label::before {
+  font-size: 11px;
 }
 
 /* ============================================================
-   MOBILE FALLBACK
+   ARROWS BETWEEN CLAIMS
    ============================================================ */
-
-.tlc-fallback {
-  display: none;
-  list-style: none;
-  padding: 0;
-  margin-top: 1.5rem;
+.tlc-arrow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 6px 0;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
-.tlc-fallback li {
-  display: flex;
-  gap: 1rem;
-  padding: 1.1rem 1rem;
-  border-radius: 14px;
-  border: 1px solid rgba(164,174,183,0.16);
-  background: rgba(18,44,69,0.55);
-  margin-bottom: 0.9rem;
-}
-.tlc-fb-num {
-  flex: 0 0 auto;
-  color: var(--amber);
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  font-size: 0.85rem;
-}
-.tlc-fb-body h3 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
-  font-size: 1.1rem;
-  color: var(--cream);
-  margin-bottom: 0.4rem;
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-}
-.tlc-fb-body h3 small {
-  color: var(--amber);
-  font-family: 'Inter', sans-serif;
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  font-weight: 700;
-}
-.tlc-fb-body p {
-  color: var(--muted);
-  font-size: 0.92rem;
-  line-height: 1.6;
+.tlc-arrow.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.tlc-close {
-  margin-top: 2.25rem;
-  color: var(--silver);
-  font-size: 0.98rem;
-  line-height: 1.65;
+.tlc-arrow svg {
+  grid-column: 2 / 3;
+  width: min(260px, 60%);
+  height: 54px;
+  margin-left: -8px;
+}
+
+.tlc-arrow-path {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: tlcDrawArrow 1.4s cubic-bezier(0.65, 0.05, 0.35, 1) forwards;
+}
+.tlc-arrow.is-visible .tlc-arrow-path {
+  animation-play-state: running;
+}
+@keyframes tlcDrawArrow {
+  to { stroke-dashoffset: 0; }
+}
+
+.tlc-arrow-label {
+  position: absolute;
+  left: calc(80px + 24px + min(260px, 60%) + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
   font-style: italic;
-  text-align: center;
-  max-width: 780px;
-  margin-left: auto;
-  margin-right: auto;
+  font-size: 15px;
+  letter-spacing: 0.005em;
+  color: var(--silver);
+  white-space: nowrap;
+  max-width: 40%;
+}
+
+/* ============================================================
+   SYNTHESIS STRIP
+   ============================================================ */
+.tlc-synthesis {
+  margin-top: clamp(40px, 5vw, 64px);
+  padding: clamp(28px, 4vw, 44px) clamp(28px, 4vw, 52px);
+  background:
+    linear-gradient(135deg, rgba(30,65,98,0.65) 0%, rgba(18,44,69,0.65) 100%);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px -20px rgba(242,181,77,0.25);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.tlc-synthesis.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tlc-synthesis-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.tlc-synthesis-eyebrow {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--amber);
+  text-transform: uppercase;
+}
+
+.tlc-synthesis-body {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.55;
+  color: var(--cream);
+  max-width: 72ch;
+  font-weight: 400;
+}
+.tlc-synthesis-body em {
+  color: var(--amber-bright);
+  font-style: italic;
+}
+
+.tlc-synthesis-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  margin-top: 4px;
+  background: var(--amber);
+  color: var(--deep-navy);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 10px 30px -10px rgba(242,181,77,0.6);
+}
+.tlc-synthesis-cta:hover {
+  background: var(--amber-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px -10px rgba(255,233,189,0.75);
+}
+.tlc-synthesis-cta svg {
+  transition: transform 0.3s ease;
+}
+.tlc-synthesis-cta:hover svg {
+  transform: translateX(3px);
 }
 
 /* ============================================================
    RESPONSIVE
    ============================================================ */
-
-@media (max-width: 780px) {
-  .tlc-svg, .tlc-diagram > .tlc-tooltip { display: none; }
-  .tlc-diagram {
-    padding: 0.5rem 0;
-    border: none;
-    background: transparent;
+@media (max-width: 860px) {
+  .tlc-claim {
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
   }
-  .tlc-fallback { display: block; }
-  .tlc-heading { font-size: 1.75rem; }
-  .tlc-sub { font-size: 1rem; }
-  .tlc-sub-hint { display: none; }
-  .tlc-section { padding: 2.5rem 1.25rem 3rem; }
+  .tlc-spine { left: 28px; }
+  .tlc-node  { left: 28px; top: 36px; }
+  .tlc-claim-rail { padding-top: 26px; }
+  .tlc-numeral { font-size: 30px; }
+
+  .tlc-card { padding: 22px 22px 22px 24px; }
+  .tlc-card-title { font-size: 22px; }
+  .tlc-card-lede { font-size: 14.5px; }
+
+  .tlc-toggle {
+    position: static;
+    margin-top: 14px;
+  }
+
+  .tlc-arrow {
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+  }
+  .tlc-arrow svg {
+    width: 100px;
+    height: 40px;
+  }
+  .tlc-arrow-label {
+    position: static;
+    transform: none;
+    white-space: normal;
+    max-width: none;
+    font-size: 13px;
+    line-height: 1.4;
+    grid-column: 2 / 3;
+    margin-top: -6px;
+  }
+  .tlc-arrow {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    grid-template-rows: auto auto;
+  }
+  .tlc-arrow svg { grid-row: 1; }
+  .tlc-arrow-label { grid-row: 2; }
+}
+
+@media (max-width: 480px) {
+  .tlc { padding: 48px 16px; }
+  .tlc-heading { font-size: 32px; }
+  .tlc-sub { font-size: 14.5px; }
+  .tlc-card { padding: 18px 18px; }
+  .tlc-card-title { font-size: 20px; }
+  .tlc-tag { font-size: 10px; letter-spacing: 0.16em; }
+  .tlc-badges li { font-size: 11px; padding: 5px 10px; }
+  .tlc-synthesis-body { font-size: 17px; }
 }
 
 /* ============================================================
    REDUCED MOTION
    ============================================================ */
-
 @media (prefers-reduced-motion: reduce) {
-  .tlc-signal, .tlc-aura, .tlc-halo, .tlc-ripple,
-  .tlc-disc, .tlc-icon-dot { animation: none !important; }
-  .tlc-ripple { opacity: 0 !important; }
-  .tlc-signal { stroke-dashoffset: 0; opacity: 0.5; }
-  .tlc-particle animateMotion { display: none; }
-  .tlc-node { transition: none; }
+  .tlc-orb,
+  .tlc-spine-dot,
+  .tlc-arrow-path {
+    animation: none !important;
+  }
+  .tlc-card-body,
+  .tlc-spine-dot,
+  .tlc-toggle-icon,
+  .tlc-card,
+  .tlc-node,
+  .tlc-numeral {
+    transition: none !important;
+  }
 }
