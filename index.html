@@ -44,11 +44,54 @@
 
       <!-- ===== DIAGRAM ===== -->
       <div class="tlc-stage" role="group" aria-label="Three linked claims diagram">
-        <!-- Vertical spine -->
-        <div class="tlc-spine" aria-hidden="true">
-          <span class="tlc-spine-line"></span>
-          <span class="tlc-spine-dot" id="tlcSpineDot"></span>
-        </div>
+        <!-- SVG spine: gradient line + flowing particles -->
+        <svg class="tlc-spine-svg" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="tlcSpineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%"  stop-color="#F2B54D" stop-opacity="0"/>
+              <stop offset="8%"  stop-color="#F2B54D" stop-opacity="0.55"/>
+              <stop offset="50%" stop-color="#FFE9BD" stop-opacity="0.8"/>
+              <stop offset="92%" stop-color="#F2B54D" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#F2B54D" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="tlcGlow" x="-200%" y="-200%" width="500%" height="500%">
+              <feGaussianBlur stdDeviation="2.2" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+            <filter id="tlcGlowStrong" x="-200%" y="-200%" width="500%" height="500%">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+            <path id="tlcSpinePath" d="M20,20 L20,980" />
+          </defs>
+          <!-- Static glowing line -->
+          <line x1="20" y1="20" x2="20" y2="980" stroke="url(#tlcSpineGrad)" stroke-width="2" stroke-linecap="round" filter="url(#tlcGlow)"/>
+          <!-- Flowing particles — travel top→bottom, staggered, bright amber glow -->
+          <circle r="4" fill="#FFE9BD" filter="url(#tlcGlowStrong)">
+            <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#tlcSpinePath"/>
+            </animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="6s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3" fill="#F2B54D" filter="url(#tlcGlowStrong)">
+            <animateMotion dur="6s" begin="-2s" repeatCount="indefinite">
+              <mpath href="#tlcSpinePath"/>
+            </animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="6s" begin="-2s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="2.5" fill="#FFE9BD" filter="url(#tlcGlowStrong)">
+            <animateMotion dur="6s" begin="-4s" repeatCount="indefinite">
+              <mpath href="#tlcSpinePath"/>
+            </animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="6s" begin="-4s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
 
         <!-- ===== CLAIM I ===== -->
         <article class="tlc-claim" data-claim="1" aria-expanded="false" tabindex="0" role="button" aria-controls="claim-1-body">
@@ -82,17 +125,37 @@
 
         <!-- Arrow I → II -->
         <div class="tlc-arrow tlc-arrow-1" aria-hidden="true">
-          <svg viewBox="0 0 220 80" preserveAspectRatio="none">
+          <svg viewBox="0 0 260 80" preserveAspectRatio="none">
             <defs>
               <linearGradient id="arrowGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%"  stop-color="#F2B54D" stop-opacity="0"/>
                 <stop offset="40%" stop-color="#F2B54D" stop-opacity="0.85"/>
                 <stop offset="100%" stop-color="#FFE9BD" stop-opacity="1"/>
               </linearGradient>
+              <path id="arrow1Path" d="M10,40 Q130,6 245,40"/>
             </defs>
-            <path class="tlc-arrow-path" d="M10,40 Q110,10 205,40"
-                  fill="none" stroke="url(#arrowGrad1)" stroke-width="1.5" stroke-linecap="round"/>
-            <polygon points="205,40 196,35 196,45" fill="#FFE9BD"/>
+            <path class="tlc-arrow-path" d="M10,40 Q130,6 245,40"
+                  fill="none" stroke="url(#arrowGrad1)" stroke-width="1.5" stroke-linecap="round" filter="url(#tlcGlow)"/>
+            <polygon points="245,40 235,34 235,46" fill="#FFE9BD" filter="url(#tlcGlow)"/>
+            <!-- Travelling particles -->
+            <circle r="3.5" fill="#FFE9BD" filter="url(#tlcGlowStrong)">
+              <animateMotion dur="3.2s" repeatCount="indefinite">
+                <mpath href="#arrow1Path"/>
+              </animateMotion>
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="3.2s" repeatCount="indefinite"/>
+            </circle>
+            <circle r="2.5" fill="#F2B54D" filter="url(#tlcGlowStrong)">
+              <animateMotion dur="3.2s" begin="-1.1s" repeatCount="indefinite">
+                <mpath href="#arrow1Path"/>
+              </animateMotion>
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="3.2s" begin="-1.1s" repeatCount="indefinite"/>
+            </circle>
+            <circle r="2" fill="#FFE9BD" filter="url(#tlcGlowStrong)">
+              <animateMotion dur="3.2s" begin="-2.1s" repeatCount="indefinite">
+                <mpath href="#arrow1Path"/>
+              </animateMotion>
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="3.2s" begin="-2.1s" repeatCount="indefinite"/>
+            </circle>
           </svg>
           <span class="tlc-arrow-label">scales to human &amp; organisational systems</span>
         </div>
@@ -129,17 +192,36 @@
 
         <!-- Arrow II → III -->
         <div class="tlc-arrow tlc-arrow-2" aria-hidden="true">
-          <svg viewBox="0 0 220 80" preserveAspectRatio="none">
+          <svg viewBox="0 0 260 80" preserveAspectRatio="none">
             <defs>
               <linearGradient id="arrowGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%"  stop-color="#F2B54D" stop-opacity="0"/>
                 <stop offset="40%" stop-color="#F2B54D" stop-opacity="0.85"/>
                 <stop offset="100%" stop-color="#FFE9BD" stop-opacity="1"/>
               </linearGradient>
+              <path id="arrow2Path" d="M10,40 Q130,74 245,40"/>
             </defs>
-            <path class="tlc-arrow-path" d="M10,40 Q110,70 205,40"
-                  fill="none" stroke="url(#arrowGrad2)" stroke-width="1.5" stroke-linecap="round"/>
-            <polygon points="205,40 196,35 196,45" fill="#FFE9BD"/>
+            <path class="tlc-arrow-path" d="M10,40 Q130,74 245,40"
+                  fill="none" stroke="url(#arrowGrad2)" stroke-width="1.5" stroke-linecap="round" filter="url(#tlcGlow)"/>
+            <polygon points="245,40 235,34 235,46" fill="#FFE9BD" filter="url(#tlcGlow)"/>
+            <circle r="3.5" fill="#FFE9BD" filter="url(#tlcGlowStrong)">
+              <animateMotion dur="3.2s" repeatCount="indefinite">
+                <mpath href="#arrow2Path"/>
+              </animateMotion>
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="3.2s" repeatCount="indefinite"/>
+            </circle>
+            <circle r="2.5" fill="#F2B54D" filter="url(#tlcGlowStrong)">
+              <animateMotion dur="3.2s" begin="-1.1s" repeatCount="indefinite">
+                <mpath href="#arrow2Path"/>
+              </animateMotion>
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="3.2s" begin="-1.1s" repeatCount="indefinite"/>
+            </circle>
+            <circle r="2" fill="#FFE9BD" filter="url(#tlcGlowStrong)">
+              <animateMotion dur="3.2s" begin="-2.1s" repeatCount="indefinite">
+                <mpath href="#arrow2Path"/>
+              </animateMotion>
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="3.2s" begin="-2.1s" repeatCount="indefinite"/>
+            </circle>
           </svg>
           <span class="tlc-arrow-label">grounds the ethics empirically</span>
         </div>
