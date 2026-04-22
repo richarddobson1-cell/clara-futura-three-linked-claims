@@ -1,0 +1,426 @@
+/* ============================================================
+   Three Linked Claims — Clara Futura × Dr. William B. Miller Jr.
+   Palette: navy #0C2137, surface #122C45, amber #F2B54D, cream #E8E5DD
+   ============================================================ */
+
+:root {
+  --deep-navy: #0C2137;
+  --surface: #122C45;
+  --surface-2: #183552;
+  --amber: #F2B54D;
+  --amber-bright: #FFD98A;
+  --silver: #A4AEB7;
+  --cream: #E8E5DD;
+  --muted: #B5BEC6;
+  --faint: #7A8A98;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--deep-navy);
+  color: var(--cream);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   SECTION SHELL
+   ============================================================ */
+
+.tlc-section {
+  padding: 4rem 1.5rem 5rem;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(242,181,77,0.06), transparent 60%),
+    radial-gradient(circle at 80% 90%, rgba(242,181,77,0.05), transparent 60%),
+    var(--deep-navy);
+  min-height: 100vh;
+}
+.tlc-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.tlc-eyebrow {
+  color: var(--amber);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.tlc-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 500;
+  color: var(--cream);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.tlc-sub {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 720px;
+  margin-bottom: 2.5rem;
+}
+
+/* ============================================================
+   DIAGRAM SHELL
+   ============================================================ */
+
+.tlc-diagram {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  border-radius: 20px;
+  border: 1px solid rgba(164,174,183,0.14);
+  background: rgba(18,44,69,0.28);
+  transition: border-color 320ms ease, box-shadow 320ms ease, background-color 320ms ease;
+}
+.tlc-diagram:hover,
+.tlc-diagram:focus-within {
+  border-color: rgba(242,181,77,0.4);
+  background: rgba(24,53,82,0.42);
+  box-shadow: 0 0 0 1px rgba(242,181,77,0.22), 0 14px 44px rgba(242,181,77,0.16);
+}
+.tlc-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ============================================================
+   NUCLEI (nodes)
+   ============================================================ */
+
+.tlc-node {
+  cursor: pointer;
+  transition: transform 300ms ease, filter 300ms ease;
+  transform-origin: center;
+  transform-box: fill-box;
+  outline: none;
+}
+.tlc-node:hover,
+.tlc-node:focus-visible {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 22px rgba(242,181,77,0.65));
+}
+.tlc-node:focus-visible .tlc-disc {
+  stroke: var(--amber-bright);
+  stroke-width: 2.4;
+}
+
+/* Breathing aura behind each disc */
+.tlc-aura {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: tlcAuraBreath 4.2s ease-in-out infinite;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+.tlc-node-2 .tlc-aura { animation-delay: 1.4s; }
+.tlc-node-3 .tlc-aura { animation-delay: 2.8s; }
+@keyframes tlcAuraBreath {
+  0%, 100% { transform: scale(0.85); opacity: 0.55; }
+  50%      { transform: scale(1.15); opacity: 1; }
+}
+
+/* Outer halo: a soft expanding ring that breathes */
+.tlc-halo {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: tlcHaloBreath 5.6s ease-in-out infinite;
+}
+.tlc-node-2 .tlc-halo { animation-delay: 1.8s; }
+.tlc-node-3 .tlc-halo { animation-delay: 3.6s; }
+@keyframes tlcHaloBreath {
+  0%, 100% { transform: scale(0.9); opacity: 0.15; }
+  50%      { transform: scale(1.08); opacity: 0.35; }
+}
+
+/* Expanding ripple rings */
+.tlc-ripple {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: tlcRipple 4.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(242,181,77,0.5));
+}
+.tlc-ripple-b { animation-delay: 2.1s; }
+.tlc-node-2 .tlc-ripple-a { animation-delay: 1.4s; }
+.tlc-node-2 .tlc-ripple-b { animation-delay: 3.5s; }
+.tlc-node-3 .tlc-ripple-a { animation-delay: 2.8s; }
+.tlc-node-3 .tlc-ripple-b { animation-delay: 0.7s; }
+@keyframes tlcRipple {
+  0%   { transform: scale(1);   opacity: 0.75; }
+  60%  {                         opacity: 0.25; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+/* Subtle disc pulse, synced with aura */
+.tlc-disc {
+  animation: tlcDiscPulse 4.2s ease-in-out infinite;
+}
+.tlc-node-2 .tlc-disc { animation-delay: 1.4s; }
+.tlc-node-3 .tlc-disc { animation-delay: 2.8s; }
+@keyframes tlcDiscPulse {
+  0%, 100% { stroke-width: 1.8; }
+  50%      { stroke-width: 2.4; }
+}
+
+/* Icon dots: subtle pulse */
+.tlc-icon-dot {
+  animation: tlcIconDot 2.4s ease-in-out infinite;
+}
+@keyframes tlcIconDot {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+/* ============================================================
+   CONNECTING SIGNAL
+   ============================================================ */
+
+.tlc-signal {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: tlcSignalFlow 5s linear infinite;
+}
+@keyframes tlcSignalFlow {
+  0%   { stroke-dashoffset: 900; opacity: 0.3; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { stroke-dashoffset: -900; opacity: 0.3; }
+}
+.tlc-particle {
+  filter: drop-shadow(0 0 6px rgba(255,233,189,0.9));
+}
+
+/* Pause everything when a node is hovered or focused */
+.tlc-diagram:has(.tlc-node:hover) .tlc-signal,
+.tlc-diagram:has(.tlc-node:hover) .tlc-aura,
+.tlc-diagram:has(.tlc-node:hover) .tlc-halo,
+.tlc-diagram:has(.tlc-node:hover) .tlc-ripple,
+.tlc-diagram:has(.tlc-node:hover) .tlc-disc,
+.tlc-diagram:has(.tlc-node:focus-visible) .tlc-signal,
+.tlc-diagram:has(.tlc-node:focus-visible) .tlc-aura,
+.tlc-diagram:has(.tlc-node:focus-visible) .tlc-halo,
+.tlc-diagram:has(.tlc-node:focus-visible) .tlc-ripple,
+.tlc-diagram:has(.tlc-node:focus-visible) .tlc-disc {
+  animation-play-state: paused;
+}
+/* JS fallback pause */
+.tlc-diagram.is-paused .tlc-signal,
+.tlc-diagram.is-paused .tlc-aura,
+.tlc-diagram.is-paused .tlc-halo,
+.tlc-diagram.is-paused .tlc-ripple,
+.tlc-diagram.is-paused .tlc-disc { animation-play-state: paused; }
+
+/* ============================================================
+   SVG TYPOGRAPHY
+   ============================================================ */
+
+.tlc-num {
+  fill: var(--amber);
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+.tlc-title {
+  fill: var(--cream);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+.tlc-badge-label {
+  fill: var(--faint);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+.tlc-badge-meta {
+  fill: var(--amber);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.tlc-scale {
+  fill: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+/* ============================================================
+   TOOLTIPS
+   ============================================================ */
+
+.tlc-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: auto;
+  transform: translateX(-50%);
+  min-width: 260px;
+  max-width: 340px;
+  padding: 1rem 1.1rem 1.05rem;
+  background: rgba(12,33,55,0.97);
+  border: 1px solid rgba(242,181,77,0.55);
+  border-radius: 12px;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.55), 0 0 28px rgba(242,181,77,0.18);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms ease, visibility 220ms;
+  z-index: 10;
+}
+.tlc-tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 12px;
+  height: 12px;
+  background: rgba(12,33,55,0.97);
+  border-right: 1px solid rgba(242,181,77,0.55);
+  border-bottom: 1px solid rgba(242,181,77,0.55);
+}
+/* Edge tooltips: shift so they stay inside diagram */
+.tlc-tooltip-1 { transform: translateX(-18%); }
+.tlc-tooltip-1::after { left: 18%; }
+.tlc-tooltip-3 { transform: translateX(-82%); }
+.tlc-tooltip-3::after { left: 82%; }
+
+.tlc-tt-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--amber);
+  margin-bottom: 0.5rem;
+}
+.tlc-tt-title {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+.tlc-tt-body {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.tlc-diagram:has(.tlc-node-1:hover) .tlc-tooltip-1,
+.tlc-diagram:has(.tlc-node-1:focus-visible) .tlc-tooltip-1,
+.tlc-diagram:has(.tlc-node-2:hover) .tlc-tooltip-2,
+.tlc-diagram:has(.tlc-node-2:focus-visible) .tlc-tooltip-2,
+.tlc-diagram:has(.tlc-node-3:hover) .tlc-tooltip-3,
+.tlc-diagram:has(.tlc-node-3:focus-visible) .tlc-tooltip-3 {
+  opacity: 1;
+  visibility: visible;
+}
+.tlc-tooltip.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ============================================================
+   MOBILE FALLBACK
+   ============================================================ */
+
+.tlc-fallback {
+  display: none;
+  list-style: none;
+  padding: 0;
+  margin-top: 1.5rem;
+}
+.tlc-fallback li {
+  display: flex;
+  gap: 1rem;
+  padding: 1.1rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(164,174,183,0.16);
+  background: rgba(18,44,69,0.55);
+  margin-bottom: 0.9rem;
+}
+.tlc-fb-num {
+  flex: 0 0 auto;
+  color: var(--amber);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  font-size: 0.85rem;
+}
+.tlc-fb-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--cream);
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.tlc-fb-body h3 small {
+  color: var(--amber);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+}
+.tlc-fb-body p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.tlc-close {
+  margin-top: 2.25rem;
+  color: var(--silver);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  font-style: italic;
+  text-align: center;
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 780px) {
+  .tlc-svg, .tlc-diagram > .tlc-tooltip { display: none; }
+  .tlc-diagram {
+    padding: 0.5rem 0;
+    border: none;
+    background: transparent;
+  }
+  .tlc-fallback { display: block; }
+  .tlc-heading { font-size: 1.75rem; }
+  .tlc-sub { font-size: 1rem; }
+  .tlc-sub-hint { display: none; }
+  .tlc-section { padding: 2.5rem 1.25rem 3rem; }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .tlc-signal, .tlc-aura, .tlc-halo, .tlc-ripple,
+  .tlc-disc, .tlc-icon-dot { animation: none !important; }
+  .tlc-ripple { opacity: 0 !important; }
+  .tlc-signal { stroke-dashoffset: 0; opacity: 0.5; }
+  .tlc-particle animateMotion { display: none; }
+  .tlc-node { transition: none; }
+}

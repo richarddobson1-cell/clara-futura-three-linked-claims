@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three Linked Claims — Clara Futura × Dr. William B. Miller Jr.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="tlc-section" id="threeLinkedClaims">
+    <div class="tlc-container">
+      <p class="tlc-eyebrow">THE THESIS</p>
+      <h2 class="tlc-heading">Three linked claims</h2>
+      <p class="tlc-sub">From cells to institutions, one continuous architecture of intelligence. <span class="tlc-sub-hint">Hover any pillar to read the full claim.</span></p>
+
+      <!-- ===== DIAGRAM ===== -->
+      <div class="tlc-diagram" id="tlcDiagram">
+        <svg viewBox="0 0 1080 520" class="tlc-svg" preserveAspectRatio="xMidYMid meet" aria-labelledby="tlcTitle">
+          <title id="tlcTitle">Three linked claims: cellular ground truth, layered intelligence, vulnerability–pluralism ethic</title>
+          <defs>
+            <!-- Amber radial for glowing nuclei -->
+            <radialGradient id="tlcCoreGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%"  stop-color="#FFE9BD" stop-opacity="1"/>
+              <stop offset="45%" stop-color="#F5C870" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#F2B54D" stop-opacity="0"/>
+            </radialGradient>
+            <!-- Wave gradient for connecting signal -->
+            <linearGradient id="tlcSignalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"  stop-color="#F2B54D" stop-opacity="0"/>
+              <stop offset="20%" stop-color="#F2B54D" stop-opacity="0.6"/>
+              <stop offset="50%" stop-color="#FFE9BD" stop-opacity="1"/>
+              <stop offset="80%" stop-color="#F2B54D" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#F2B54D" stop-opacity="0"/>
+            </linearGradient>
+            <!-- Soft blur for auras -->
+            <filter id="tlcBlur" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="5"/>
+            </filter>
+            <filter id="tlcSoftBlur" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="2"/>
+            </filter>
+            <!-- Connecting signal path between the three nuclei -->
+            <path id="tlcSignalPath" d="M230,260 Q 360,170 540,260 T 850,260" fill="none"/>
+          </defs>
+
+          <!-- Background faint grid / horizon line to suggest continuity -->
+          <line x1="90" y1="260" x2="990" y2="260" stroke="rgba(164,174,183,0.12)" stroke-width="1" stroke-dasharray="3 6"/>
+
+          <!-- Connecting wave signal (pulses between all three nuclei) -->
+          <use href="#tlcSignalPath" stroke="url(#tlcSignalGrad)" stroke-width="2" stroke-linecap="round"
+               class="tlc-signal" filter="url(#tlcSoftBlur)"/>
+
+          <!-- Travelling particles on the signal path -->
+          <circle r="3.5" fill="#FFE9BD" class="tlc-particle">
+            <animateMotion dur="5s" repeatCount="indefinite" begin="0s">
+              <mpath href="#tlcSignalPath"/>
+            </animateMotion>
+          </circle>
+          <circle r="2.5" fill="#FFD98A" class="tlc-particle">
+            <animateMotion dur="5s" repeatCount="indefinite" begin="1.6s">
+              <mpath href="#tlcSignalPath"/>
+            </animateMotion>
+          </circle>
+          <circle r="2" fill="#F2B54D" class="tlc-particle">
+            <animateMotion dur="5s" repeatCount="indefinite" begin="3.2s">
+              <mpath href="#tlcSignalPath"/>
+            </animateMotion>
+          </circle>
+
+          <!-- ============ CLAIM 1: Cells (left) ============ -->
+          <g class="tlc-node tlc-node-1" tabindex="0" role="button"
+             aria-label="Claim 1: Cognition-Based Evolution — cells as biological ground truth">
+            <!-- Outer halo -->
+            <circle cx="230" cy="260" r="130" class="tlc-halo" fill="url(#tlcCoreGrad)" opacity="0.25"/>
+            <!-- Aura (breathing) -->
+            <circle cx="230" cy="260" r="100" fill="url(#tlcCoreGrad)" class="tlc-aura" filter="url(#tlcBlur)"/>
+            <!-- Main disc -->
+            <circle cx="230" cy="260" r="80" fill="rgba(18,44,69,0.92)" stroke="#F2B54D" stroke-width="1.8" class="tlc-disc"/>
+            <!-- Ripple rings (continuous pulse out) -->
+            <circle cx="230" cy="260" r="80" fill="none" stroke="#F2B54D" stroke-width="1.2" class="tlc-ripple tlc-ripple-a"/>
+            <circle cx="230" cy="260" r="80" fill="none" stroke="#F5C870" stroke-width="1" class="tlc-ripple tlc-ripple-b"/>
+            <!-- Icon: cell division / biology dots -->
+            <g class="tlc-icon">
+              <circle cx="216" cy="250" r="10" fill="none" stroke="#F2B54D" stroke-width="1.4"/>
+              <circle cx="246" cy="250" r="10" fill="none" stroke="#F2B54D" stroke-width="1.4"/>
+              <circle cx="216" cy="250" r="3" fill="#F2B54D" class="tlc-icon-dot"/>
+              <circle cx="246" cy="250" r="3" fill="#F2B54D" class="tlc-icon-dot"/>
+            </g>
+            <!-- Labels -->
+            <text x="230" y="282" text-anchor="middle" class="tlc-num">01</text>
+            <text x="230" y="302" text-anchor="middle" class="tlc-title">CELLS</text>
+            <!-- Badge -->
+            <rect x="110" y="400" width="240" height="38" rx="19" fill="rgba(242,181,77,0.10)" stroke="rgba(242,181,77,0.55)" stroke-width="1"/>
+            <text x="230" y="418" text-anchor="middle" class="tlc-badge-label">BIOLOGICAL GROUND TRUTH</text>
+            <text x="230" y="432" text-anchor="middle" class="tlc-badge-meta">Cognition-Based Evolution</text>
+          </g>
+
+          <!-- ============ CLAIM 2: Human + AI systems (middle) ============ -->
+          <g class="tlc-node tlc-node-2" tabindex="0" role="button"
+             aria-label="Claim 2: Layered Intelligence — humans and AI as layered, recursive, ambiguity-sensitive systems">
+            <circle cx="540" cy="260" r="130" class="tlc-halo" fill="url(#tlcCoreGrad)" opacity="0.25"/>
+            <circle cx="540" cy="260" r="100" fill="url(#tlcCoreGrad)" class="tlc-aura" filter="url(#tlcBlur)"/>
+            <circle cx="540" cy="260" r="80" fill="rgba(18,44,69,0.92)" stroke="#F2B54D" stroke-width="1.8" class="tlc-disc"/>
+            <circle cx="540" cy="260" r="80" fill="none" stroke="#F2B54D" stroke-width="1.2" class="tlc-ripple tlc-ripple-a"/>
+            <circle cx="540" cy="260" r="80" fill="none" stroke="#F5C870" stroke-width="1" class="tlc-ripple tlc-ripple-b"/>
+            <!-- Icon: layered lines -->
+            <g class="tlc-icon">
+              <line x1="512" y1="244" x2="568" y2="244" stroke="#F2B54D" stroke-width="1.5" opacity="0.5"/>
+              <line x1="512" y1="252" x2="568" y2="252" stroke="#F2B54D" stroke-width="1.5" opacity="0.7"/>
+              <line x1="512" y1="260" x2="568" y2="260" stroke="#F2B54D" stroke-width="1.5" opacity="0.9"/>
+              <line x1="512" y1="268" x2="568" y2="268" stroke="#F2B54D" stroke-width="1.5" opacity="0.7"/>
+            </g>
+            <text x="540" y="282" text-anchor="middle" class="tlc-num">02</text>
+            <text x="540" y="302" text-anchor="middle" class="tlc-title">SYSTEMS</text>
+            <rect x="420" y="400" width="240" height="38" rx="19" fill="rgba(242,181,77,0.10)" stroke="rgba(242,181,77,0.55)" stroke-width="1"/>
+            <text x="540" y="418" text-anchor="middle" class="tlc-badge-label">HUMAN-SCALE EXPRESSION</text>
+            <text x="540" y="432" text-anchor="middle" class="tlc-badge-meta">Layered Intelligence + ERI</text>
+          </g>
+
+          <!-- ============ CLAIM 3: Ethic (right) ============ -->
+          <g class="tlc-node tlc-node-3" tabindex="0" role="button"
+             aria-label="Claim 3: Vulnerability–Pluralism as the biological ethic">
+            <circle cx="850" cy="260" r="130" class="tlc-halo" fill="url(#tlcCoreGrad)" opacity="0.25"/>
+            <circle cx="850" cy="260" r="100" fill="url(#tlcCoreGrad)" class="tlc-aura" filter="url(#tlcBlur)"/>
+            <circle cx="850" cy="260" r="80" fill="rgba(18,44,69,0.92)" stroke="#F2B54D" stroke-width="1.8" class="tlc-disc"/>
+            <circle cx="850" cy="260" r="80" fill="none" stroke="#F2B54D" stroke-width="1.2" class="tlc-ripple tlc-ripple-a"/>
+            <circle cx="850" cy="260" r="80" fill="none" stroke="#F5C870" stroke-width="1" class="tlc-ripple tlc-ripple-b"/>
+            <!-- Icon: interlocking protective shape (three-leaf) -->
+            <g class="tlc-icon" transform="translate(850,250)">
+              <circle cx="-10" cy="4" r="7" fill="none" stroke="#F2B54D" stroke-width="1.4"/>
+              <circle cx="10" cy="4" r="7" fill="none" stroke="#F2B54D" stroke-width="1.4"/>
+              <circle cx="0" cy="-9" r="7" fill="none" stroke="#F2B54D" stroke-width="1.4"/>
+            </g>
+            <text x="850" y="282" text-anchor="middle" class="tlc-num">03</text>
+            <text x="850" y="302" text-anchor="middle" class="tlc-title">ETHIC</text>
+            <rect x="720" y="400" width="260" height="38" rx="19" fill="rgba(242,181,77,0.12)" stroke="rgba(242,181,77,0.65)" stroke-width="1"/>
+            <text x="850" y="418" text-anchor="middle" class="tlc-badge-label">BIOLOGICAL ETHIC</text>
+            <text x="850" y="432" text-anchor="middle" class="tlc-badge-meta">Vulnerability–Pluralism</text>
+          </g>
+
+          <!-- Scale labels under the horizon line -->
+          <text x="230" y="472" text-anchor="middle" class="tlc-scale">~3.8 billion years</text>
+          <text x="540" y="472" text-anchor="middle" class="tlc-scale">Human + AI institutions</text>
+          <text x="850" y="472" text-anchor="middle" class="tlc-scale">A living practice</text>
+        </svg>
+
+        <!-- ====== TOOLTIPS ====== -->
+        <div class="tlc-tooltip tlc-tooltip-1" role="tooltip">
+          <span class="tlc-tt-tag">CLAIM 01 · CBE</span>
+          <span class="tlc-tt-title">Cells as biological ground truth</span>
+          <span class="tlc-tt-body">Living cells are cognitive, self-referential agents operating under constitutive ambiguity. Evolutionary variation is not random noise but the product of cellular problem-solving and natural cellular engineering — the empirical baseline for any normative claim about intelligence.</span>
+        </div>
+        <div class="tlc-tooltip tlc-tooltip-2" role="tooltip">
+          <span class="tlc-tt-tag">CLAIM 02 · LIT + ERI</span>
+          <span class="tlc-tt-title">Layered intelligence at human scale</span>
+          <span class="tlc-tt-body">Intelligence in human organisations and AI systems should be modelled as layered, recursive, and constitutively ambiguous — not as a static capacity or a fixed specification. The same relational, ambiguity-sensitive process scales from cellular to institutional systems.</span>
+        </div>
+        <div class="tlc-tooltip tlc-tooltip-3" role="tooltip">
+          <span class="tlc-tt-tag">CLAIM 03 · V–P</span>
+          <span class="tlc-tt-title">Vulnerability–Pluralism as ethic</span>
+          <span class="tlc-tt-body">Protecting self-integrity, sustaining cooperative plural ecologies, and treating alignment as a living practice rather than a fixed solution are not ethical additions — they are what cells have empirically required for 3.8 billion years.</span>
+        </div>
+      </div>
+
+      <!-- ===== Mobile fallback: vertical stack ===== -->
+      <ol class="tlc-fallback">
+        <li>
+          <span class="tlc-fb-num">01</span>
+          <div class="tlc-fb-body">
+            <h3>Cells as biological ground truth <small>CBE</small></h3>
+            <p>Living cells are cognitive, self-referential agents operating under constitutive ambiguity. Evolutionary variation is not random noise but the product of cellular problem-solving and natural cellular engineering — the empirical baseline for any normative claim about intelligence.</p>
+          </div>
+        </li>
+        <li>
+          <span class="tlc-fb-num">02</span>
+          <div class="tlc-fb-body">
+            <h3>Layered intelligence at human scale <small>LIT + ERI</small></h3>
+            <p>Intelligence in human organisations and AI systems should be modelled as layered, recursive, and constitutively ambiguous — not as a static capacity or a fixed specification. The same relational, ambiguity-sensitive process scales from cellular to institutional systems.</p>
+          </div>
+        </li>
+        <li>
+          <span class="tlc-fb-num">03</span>
+          <div class="tlc-fb-body">
+            <h3>Vulnerability–Pluralism as ethic <small>V–P</small></h3>
+            <p>Protecting self-integrity, sustaining cooperative plural ecologies, and treating alignment as a living practice rather than a fixed solution are not ethical additions — they are what cells have empirically required for 3.8 billion years.</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="tlc-close">One continuous architecture — from intelligent cells, to Deeply Human AI, to the practice that sustains both.</p>
+    </div>
+  </section>
+
+  <script src="animations.js"></script>
+</body>
+</html>
